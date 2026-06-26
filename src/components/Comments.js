@@ -13,7 +13,7 @@ function timeAgo(iso) {
 }
 
 function CommentItem({ postId, comment }) {
-  const { editComment, deleteComment, currentUser, getUserById } = useApp();
+  const { editComment, deleteComment, getUserById } = useApp();
   const [editing, setEditing] = useState(false);
   const [editText, setEditText] = useState(comment.text);
   const isOwn = comment.userId === 'me';

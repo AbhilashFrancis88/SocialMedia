@@ -14,7 +14,7 @@ function timeAgo(iso) {
 }
 
 export default function PostCard({ post }) {
-  const { updatePost, deletePost, toggleLike, getUserById, currentUser } = useApp();
+  const { updatePost, deletePost, toggleLike, getUserById } = useApp();
   const [menuOpen, setMenuOpen] = useState(false);
   const [editing, setEditing] = useState(false);
   const [editText, setEditText] = useState(post.content);
