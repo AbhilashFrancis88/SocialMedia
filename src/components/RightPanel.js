@@ -10,7 +10,10 @@ const TRENDING = [
 ];
 
 export default function RightPanel() {
-  const { users, setSearchQuery } = useApp();
+  const { users, setSearchQuery, following, toggleFollow, currentUser, setActiveTab } = useApp();
+
+  const suggestions = users.filter(u => u.id !== currentUser.id && !following.includes(u.id));
+  const allFollowed = suggestions.length === 0;
 
   return (
     <aside className="right-panel">
@@ -18,7 +21,7 @@ export default function RightPanel() {
       <div className="right-panel-section card" style={{ padding: '16px 14px', marginBottom: 16 }}>
         <div className="panel-title">Trending</div>
         {TRENDING.map(t => (
-          <div className="trending-tag" key={t.tag} onClick={() => setSearchQuery(t.tag.slice(1))}>
+          <div className="trending-tag" key={t.tag} onClick={() => { setSearchQuery(t.tag.slice(1)); setActiveTab('explore'); }}>
             <div>
               <div className="trending-name">{t.tag}</div>
               <div className="trending-count">{t.count}</div>
@@ -28,21 +31,32 @@ export default function RightPanel() {
         ))}
       </div>
 
-      {/* Who to follow */}
+      {/* People you may know */}
       <div className="right-panel-section card" style={{ padding: '16px 14px' }}>
-        <div className="panel-title">Who to follow</div>
-        {users.map(u => (
-          <div className="suggestion-item" key={u.id}>
-            <div className="avatar sm" style={{ background: u.color }}>{u.avatar}</div>
-            <div style={{ flex: 1 }}>
-              <div className="suggestion-name">{u.name}</div>
-              <div className="suggestion-handle">@{u.username}</div>
-            </div>
-            <button className="btn btn-ghost btn-sm" style={{ borderRadius: 'var(--radius-full)', border: '1px solid var(--border)', fontSize: '0.72rem', padding: '4px 10px' }}>
-              Follow
-            </button>
+        <div className="panel-title">People you may know</div>
+        {allFollowed ? (
+          <div style={{ textAlign: 'center', padding: '16px 8px', color: 'var(--text-muted)', fontSize: '0.83rem' }}>
+            <div style={{ fontSize: '1.4rem', marginBottom: 8 }}>🎉</div>
+            You're all caught up!
           </div>
-        ))}
+        ) : (
+          suggestions.map(u => (
+            <div className="suggestion-item" key={u.id}>
+              <div className="avatar sm" style={{ background: u.color }}>{u.avatar}</div>
+              <div style={{ flex: 1 }}>
+                <div className="suggestion-name">{u.name}</div>
+                <div className="suggestion-handle">@{u.username}</div>
+              </div>
+              <button
+                className="btn btn-primary btn-sm"
+                style={{ borderRadius: 'var(--radius-full)', fontSize: '0.72rem', padding: '4px 12px' }}
+                onClick={() => toggleFollow(u.id)}
+              >
+                Follow
+              </button>
+            </div>
+          ))
+        )}
       </div>
     </aside>
   );

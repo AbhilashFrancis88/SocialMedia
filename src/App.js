@@ -8,6 +8,7 @@ import Explore from './components/Explore';
 import Notifications from './components/Notifications';
 import Profile from './components/Profile';
 import Toast from './components/Toast';
+import NotificationBell from './components/NotificationBell';
 import './index.css';
 
 function PageContent() {
@@ -27,6 +28,9 @@ function AppInner() {
     <div data-theme={theme} className="app-layout">
       <Sidebar />
       <main className="main-content" style={{ paddingBottom: 80 }}>
+        <div className="main-header">
+          <NotificationBell />
+        </div>
         <PageContent />
       </main>
       <RightPanel />

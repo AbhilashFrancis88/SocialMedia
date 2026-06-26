@@ -14,7 +14,13 @@ export default function Sidebar() {
 
   return (
     <aside className="sidebar">
-      <div className="logo">Pulse<span>.</span></div>
+      <div className="logo">
+        <svg className="logo-icon" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+          <rect width="32" height="32" rx="7" fill="currentColor"/>
+          <path d="M4 17H10L12.5 10L16 24L19.5 8L22 17H28" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/>
+        </svg>
+        Pulse<span>.</span>
+      </div>
 
       {NAV.map(item => (
         <button
